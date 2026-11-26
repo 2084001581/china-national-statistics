@@ -1,0 +1,90 @@
+/* China in Numbers: one stylesheet for desktop and phone. System fonts only, no webfonts,
+   so the site makes no network request. */
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #17233b;
+  background: #f4f6fa;
+  line-height: 1.55;
+}
+header {
+  background: #14264c;
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+header .brand { color: #fff; font-size: 1.3rem; font-weight: 700; text-decoration: none; }
+header nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+header nav a { color: #c9d8f5; text-decoration: none; font-size: 0.95rem; }
+header nav a:hover { color: #fff; text-decoration: underline; }
+main { max-width: 880px; margin: 0 auto; padding: 22px 16px 30px; }
+footer { max-width: 880px; margin: 0 auto; padding: 0 16px 26px; color: #5b6b87; font-size: 0.85rem; }
+footer a { color: #2563eb; }
+
+h1 { font-size: 1.9rem; margin: 6px 0 8px; }
+h2 { font-size: 1.2rem; margin: 0 0 10px; }
+h3 { font-size: 1.02rem; margin: 16px 0 8px; }
+.lede { font-size: 1.05rem; color: #3c4c68; margin: 0 0 18px; }
+.crumb { color: #5b6b87; font-size: 0.9rem; margin: 0; }
+.crumb a, .panel a, .links a { color: #2563eb; }
+.fine { color: #5b6b87; font-size: 0.85rem; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.kpi { background: #fff; border: 1px solid #dde4f0; border-top: 4px solid #2563eb; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.kpi-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: #5b6b87; }
+.kpi-value { font-size: 1.45rem; font-weight: 700; }
+.kpi-note { font-size: 0.85rem; color: #5b6b87; }
+
+.panel { background: #fff; border: 1px solid #dde4f0; border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+.panel.split { display: grid; grid-template-columns: 240px 1fr; gap: 18px; align-items: start; }
+.panel p:last-child { margin-bottom: 0; }
+
+.chart { width: 100%; height: auto; display: block; }
+.chart .cv, .chart .cx { text-anchor: middle; font-size: 12.5px; fill: #3c4c68; }
+.chart .cv { font-weight: 600; fill: #17233b; }
+.chart .cl { font-size: 13px; fill: #17233b; }
+.chart .axis { stroke: #b9c4d8; stroke-width: 1; }
+.chart .hl { font-size: 13.5px; fill: #17233b; }
+.chart .hv { font-size: 13px; font-weight: 600; fill: #17233b; }
+.donut { width: 220px; max-width: 100%; height: auto; display: block; }
+.donut-big { text-anchor: middle; font-size: 21px; font-weight: 700; fill: #17233b; }
+.donut-small { text-anchor: middle; font-size: 11.5px; fill: #5b6b87; }
+.legend { list-style: none; padding: 0; margin: 0 0 10px; }
+.legend li { margin-bottom: 7px; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.fact { border: 1px solid #e3e9f4; border-radius: 9px; padding: 10px 12px; display: flex; flex-direction: column; gap: 1px; background: #fbfcfe; }
+.fact-label { font-size: 0.88rem; color: #3c4c68; }
+.fact-value { font-size: 1.18rem; font-weight: 700; }
+.fact-note { font-size: 0.82rem; color: #5b6b87; }
+
+.links { padding-left: 18px; }
+.links li { margin-bottom: 6px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.controls label { font-size: 0.95rem; }
+.controls select { font-size: 0.95rem; padding: 6px 8px; border: 1px solid #b9c4d8; border-radius: 7px; background: #fff; }
+.sort-btn { font-size: 0.92rem; padding: 7px 12px; border: 1px solid #b9c4d8; border-radius: 999px; background: #fff; cursor: pointer; }
+.sort-btn:hover { border-color: #2563eb; }
+.sort-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid #dde4f0; border-radius: 12px; margin-bottom: 14px; }
+table.data { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+table.data th, table.data td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #e7ecf5; white-space: nowrap; }
+table.data th { background: #eef2fa; }
+table.data td.note-cell { white-space: normal; min-width: 210px; color: #3c4c68; }
+table.data.small { width: auto; min-width: 220px; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  main { padding: 16px 12px 24px; }
+  .panel.split { grid-template-columns: 1fr; }
+  .donut { margin: 0 auto; }
+  header { padding: 12px 14px; }
+}
